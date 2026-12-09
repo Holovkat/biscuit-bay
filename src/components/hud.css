@@ -434,13 +434,13 @@
   }
 
   .hud-bottom-bar {
-    gap: 5px;
+    gap: 4px;
   }
 
   .hud-bottom-bar .hud-btn {
-    padding: 7px 10px;
-    font-size: 0.75rem;
-    gap: 5px;
+    padding: 7px 9px;
+    font-size: 0.74rem;
+    gap: 4px;
   }
 
   .hud-bottom-bar .hud-btn--icon-subtle {
@@ -488,8 +488,9 @@
 .landmark-drawer {
   position: fixed;
   bottom: 70px;
-  right: 16px;
-  width: min(376px, calc(100vw - 32px));
+  right: 14px;
+  left: auto;
+  width: min(376px, calc(100vw - 28px));
   max-height: calc(100dvh - 144px);
   display: flex;
   flex-direction: column;
@@ -504,6 +505,12 @@
   z-index: var(--z-drawer);
   overflow: hidden;
   animation: drawer-slide-in 260ms var(--ease-spring) both;
+}
+
+.landmark-drawer.landmark-drawer--left {
+  left: 14px;
+  right: auto;
+  animation: drawer-slide-in-left 260ms var(--ease-spring) both;
 }
 
 .landmark-drawer-handle {
@@ -754,8 +761,20 @@
   }
 }
 
-@media (max-width: 768px) {
-  .landmark-drawer {
+@keyframes drawer-slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 760px) {
+  .landmark-drawer,
+  .landmark-drawer.landmark-drawer--left {
     top: auto;
     right: 8px;
     left: 8px;

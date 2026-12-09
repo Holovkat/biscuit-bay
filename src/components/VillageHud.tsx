@@ -212,7 +212,7 @@ export const VillageHud: React.FC<VillageHudProps> = ({
               </span>
             </span>
             <span className="hud-label-mobile">
-              {allDiscovered
+              {allDiscovered || fireworksUnlocked || fireworksActive
                 ? `${discoveredCount}/${totalSpots}`
                 : `${discoveredCount}/${totalSpots} Passport`}
             </span>

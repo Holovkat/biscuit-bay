@@ -30,13 +30,15 @@ export const LandmarkDrawer: React.FC<LandmarkDrawerProps> = ({
 
   const isLandmark = spot.kind === 'landmark';
   const showFeedback = actionPulse > 0;
+  const dockSide = spot.focusPoint.x >= 1050 ? 'left' : 'right';
 
   return (
     <aside
-      className="landmark-drawer"
+      className={`landmark-drawer landmark-drawer--${dockSide}`}
       role="dialog"
       aria-label={spot.name}
       data-spot-id={spot.id}
+      data-dock-side={dockSide}
     >
       <div className="landmark-drawer-handle" aria-hidden="true" />
 
