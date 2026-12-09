@@ -1,5 +1,7 @@
 # Biscuit Bay — Australian Christmas Gingerbread Village
 
+**Live Demo:** [https://biscuit-bay.vercel.app](https://biscuit-bay.vercel.app)
+
 An interactive sunlit-to-starlight Australian summer Christmas gingerbread village built for **Guildmas Stop O** (`Gingerbread Village`). Instead of snowbound winter cottages, visitors step straight into a coastal Aussie cove crafted from baked gingerbread, piped royal icing, pavlova meringue surf, and brown-sugar sand.
 
 ## Highlights

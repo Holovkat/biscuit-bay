@@ -25,8 +25,9 @@ npm-debug.log*
 *.sln
 *.sw?
 
-# Deployment metadata
+# Deployment metadata & local secrets
 .vercel
+.env*
 
 # Local verification artifacts
 .impeccable/review
