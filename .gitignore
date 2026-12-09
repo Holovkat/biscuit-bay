@@ -25,6 +25,9 @@ npm-debug.log*
 *.sln
 *.sw?
 
+# Deployment metadata
+.vercel
+
 # Local verification artifacts
 .impeccable/review
 playwright-report
