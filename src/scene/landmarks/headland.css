@@ -1,0 +1,597 @@
+/* Biscuit Bay — Headland Landmarks Craft Animations (TASK-4) */
+
+/* ===== Shared Discovered Gold-Icing Star Badge & Selection Aura ===== */
+.hl-discovered-badge {
+  pointer-events: none;
+  animation: hl-badge-pop 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hl-discovered-star-sparkle {
+  animation: hl-star-twinkle 2.8s ease-in-out infinite;
+}
+
+.hl-selected-aura {
+  pointer-events: none;
+  animation: hl-aura-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes hl-badge-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.35) rotate(-18deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.16) rotate(6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes hl-star-twinkle {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes hl-aura-pulse {
+  0%,
+  100% {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 0.78;
+  }
+}
+
+/* ===== Shared Fairy Bulb Patterns ===== */
+.hl-bulb--warm {
+  animation: hl-bulb-warm 3.2s ease-in-out infinite;
+}
+
+.hl-bulb--chase {
+  animation: hl-bulb-chase 1.4s ease-in-out infinite;
+}
+
+.hl-bulb--lolly {
+  animation: hl-bulb-lolly 2s ease-in-out infinite;
+}
+
+@keyframes hl-bulb-warm {
+  0%,
+  100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes hl-bulb-chase {
+  0%,
+  22%,
+  100% {
+    opacity: 0.32;
+    transform: scale(0.86);
+  }
+  45%,
+  60% {
+    opacity: 1;
+    transform: scale(1.24);
+  }
+}
+
+@keyframes hl-bulb-lolly {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* ===== 1. Cape Cinnamon Lighthouse ===== */
+.lh-beam-idle {
+  animation: lh-beam-sway 6.8s ease-in-out infinite;
+}
+
+.lh-beam-burst {
+  animation: lh-beam-sweep-180 2.4s cubic-bezier(0.37, 0, 0.24, 1) forwards;
+}
+
+.lh-lantern-pulse {
+  animation: lh-lantern-breathe 3.4s ease-in-out infinite;
+}
+
+.lh-lantern-burst {
+  animation: lh-lantern-flare 2.4s ease-in-out forwards;
+}
+
+.lh-foghorn-ring {
+  pointer-events: none;
+  animation: lh-foghorn-expand 2.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes lh-beam-sway {
+  0%,
+  100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes lh-beam-sweep-180 {
+  0% {
+    transform: rotate(-6deg) scaleX(1);
+    opacity: 0.92;
+  }
+  20% {
+    transform: rotate(10deg) scaleX(1.18);
+    opacity: 1;
+  }
+  56% {
+    transform: rotate(-176deg) scaleX(1.24);
+    opacity: 1;
+  }
+  84% {
+    transform: rotate(-22deg) scaleX(1.12);
+    opacity: 0.98;
+  }
+  100% {
+    transform: rotate(-6deg) scaleX(1);
+    opacity: 0.92;
+  }
+}
+
+@keyframes lh-lantern-breathe {
+  0%,
+  100% {
+    opacity: 0.86;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes lh-lantern-flare {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  25%,
+  72% {
+    opacity: 1;
+    transform: scale(1.38);
+  }
+  100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+}
+
+@keyframes lh-foghorn-expand {
+  0% {
+    opacity: 0.92;
+    transform: scale(0.28);
+  }
+  45% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3.2);
+  }
+}
+
+/* ===== 2. Christmas Barbie & Esky Pavilion ===== */
+.bbq-ember-idle {
+  animation: bbq-ember-glow 2.5s ease-in-out infinite;
+}
+
+.bbq-ember-burst {
+  animation: bbq-ember-flare 2.4s ease-in-out forwards;
+}
+
+.bbq-steam-idle {
+  pointer-events: none;
+  animation: bbq-steam-curl 3.1s ease-out infinite;
+}
+
+.bbq-steam-burst {
+  pointer-events: none;
+  animation: bbq-steam-whoosh 2.2s ease-out forwards;
+}
+
+.bbq-prawn-flip-1 {
+  pointer-events: none;
+  animation: bbq-prawn-arc-1 1.65s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+}
+
+.bbq-prawn-flip-2 {
+  pointer-events: none;
+  animation: bbq-prawn-arc-2 1.75s cubic-bezier(0.32, 0.08, 0.24, 1) 0.18s forwards;
+}
+
+.bbq-esky-lid-hop {
+  animation: bbq-lid-jiggle 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.bbq-frost-sparkle {
+  pointer-events: none;
+  animation: bbq-frost-pop 1.9s cubic-bezier(0.18, 0.88, 0.32, 1) forwards;
+}
+
+@keyframes bbq-ember-glow {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes bbq-ember-flare {
+  0% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  20%,
+  68% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+}
+
+@keyframes bbq-steam-curl {
+  0% {
+    opacity: 0;
+    transform: translate(0px, 6px) scale(0.8);
+  }
+  25% {
+    opacity: 0.72;
+  }
+  70% {
+    opacity: 0.42;
+    transform: translate(-3px, -18px) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(2px, -32px) scale(1.24);
+  }
+}
+
+@keyframes bbq-steam-whoosh {
+  0% {
+    opacity: 0;
+    transform: translate(0px, 4px) scale(0.7);
+  }
+  22% {
+    opacity: 0.92;
+  }
+  75% {
+    opacity: 0.55;
+    transform: translate(-6px, -34px) scale(1.32);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(4px, -50px) scale(1.5);
+  }
+}
+
+@keyframes bbq-prawn-arc-1 {
+  0% {
+    transform: translate(0px, 0px) rotate(0deg) scale(1);
+  }
+  26% {
+    transform: translate(-8px, -38px) rotate(-175deg) scale(1.16);
+  }
+  54% {
+    transform: translate(-14px, -44px) rotate(-325deg) scale(1.12);
+  }
+  82% {
+    transform: translate(-4px, -4px) rotate(-360deg) scale(1.02);
+  }
+  92% {
+    transform: translate(-2px, -9px) rotate(-360deg) scale(1);
+  }
+  100% {
+    transform: translate(0px, 0px) rotate(-360deg) scale(1);
+  }
+}
+
+@keyframes bbq-prawn-arc-2 {
+  0% {
+    transform: translate(0px, 0px) rotate(0deg) scale(1);
+  }
+  28% {
+    transform: translate(9px, -42px) rotate(185deg) scale(1.18);
+  }
+  56% {
+    transform: translate(15px, -48px) rotate(335deg) scale(1.12);
+  }
+  84% {
+    transform: translate(3px, -3px) rotate(360deg) scale(1.02);
+  }
+  93% {
+    transform: translate(1px, -8px) rotate(360deg) scale(1);
+  }
+  100% {
+    transform: translate(0px, 0px) rotate(360deg) scale(1);
+  }
+}
+
+@keyframes bbq-lid-jiggle {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  18% {
+    transform: translateY(-7px) rotate(-4deg);
+  }
+  36% {
+    transform: translateY(-2px) rotate(3deg);
+  }
+  52% {
+    transform: translateY(-5px) rotate(-2deg);
+  }
+  72% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+@keyframes bbq-frost-pop {
+  0% {
+    opacity: 0;
+    transform: translate(0px, 6px) scale(0.35) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(var(--frost-dx, 0px), -22px) scale(1.15) rotate(35deg);
+  }
+  75% {
+    opacity: 0.85;
+    transform: translate(calc(var(--frost-dx, 0px) * 1.45), -44px) scale(0.95) rotate(95deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--frost-dx, 0px) * 1.7), -58px) scale(0.4) rotate(130deg);
+  }
+}
+
+/* ===== 3. Eucalyptus Koala Treehouse ===== */
+.th-ladder-sway {
+  animation: th-ladder-gentle 5.2s ease-in-out infinite;
+}
+
+.th-koala-breathe {
+  animation: th-koala-nap 4s ease-in-out infinite;
+}
+
+.th-zzz-float {
+  pointer-events: none;
+  animation: th-zzz-rise 3.6s ease-out infinite;
+}
+
+.th-koala-wake {
+  animation: th-koala-popup 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.th-koala-wave-paw {
+  animation: th-paw-wave 2.2s ease-in-out forwards;
+}
+
+.th-hat-pom-bounce {
+  animation: th-pom-bounce 2.2s ease-in-out forwards;
+}
+
+.th-speech-bubble {
+  pointer-events: none;
+  animation: th-speech-pop 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.th-petal-drift {
+  pointer-events: none;
+  animation: th-petal-fall 2.35s ease-in-out forwards;
+}
+
+.th-bough-shake {
+  animation: th-canopy-rustle 0.9s ease-in-out forwards;
+}
+
+@keyframes th-ladder-gentle {
+  0%,
+  100% {
+    transform: rotate(-1.1deg);
+  }
+  50% {
+    transform: rotate(1.1deg);
+  }
+}
+
+@keyframes th-koala-nap {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.4px);
+  }
+}
+
+@keyframes th-zzz-rise {
+  0% {
+    opacity: 0;
+    transform: translate(0px, 4px) scale(0.75);
+  }
+  25% {
+    opacity: 0.85;
+  }
+  75% {
+    opacity: 0.45;
+    transform: translate(10px, -18px) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(16px, -28px) scale(1.2);
+  }
+}
+
+@keyframes th-koala-popup {
+  0% {
+    transform: translateY(0px);
+  }
+  16% {
+    transform: translateY(-10px);
+  }
+  78% {
+    transform: translateY(-9px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes th-paw-wave {
+  0% {
+    transform: rotate(0deg);
+  }
+  14% {
+    transform: rotate(-32deg);
+  }
+  28% {
+    transform: rotate(14deg);
+  }
+  42% {
+    transform: rotate(-30deg);
+  }
+  56% {
+    transform: rotate(14deg);
+  }
+  70% {
+    transform: rotate(-26deg);
+  }
+  85% {
+    transform: rotate(8deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes th-pom-bounce {
+  0%,
+  100% {
+    transform: translate(0px, 0px) rotate(0deg);
+  }
+  20% {
+    transform: translate(3px, -5px) rotate(12deg);
+  }
+  42% {
+    transform: translate(-2px, 1px) rotate(-8deg);
+  }
+  65% {
+    transform: translate(2px, -3px) rotate(8deg);
+  }
+}
+
+@keyframes th-speech-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.45);
+  }
+  14% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.06);
+  }
+  22%,
+  80% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.88);
+  }
+}
+
+@keyframes th-petal-fall {
+  0% {
+    opacity: 0;
+    transform: translate(0px, 0px) rotate(0deg) scale(0.75);
+  }
+  12% {
+    opacity: 0.96;
+    transform: translate(var(--petal-sway, 12px), 18px) rotate(45deg) scale(1);
+  }
+  52% {
+    opacity: 0.92;
+    transform: translate(calc(var(--petal-sway, 12px) * -0.7), 92px) rotate(160deg) scale(0.95);
+  }
+  85% {
+    opacity: 0.72;
+    transform: translate(calc(var(--petal-sway, 12px) * 0.9), 162px) rotate(260deg) scale(0.88);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--petal-sway, 12px) * 0.4), 196px) rotate(320deg) scale(0.65);
+  }
+}
+
+@keyframes th-canopy-rustle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-1.6deg);
+  }
+  55% {
+    transform: rotate(1.4deg);
+  }
+  80% {
+    transform: rotate(-0.8deg);
+  }
+}
+
+/* ===== Reduced Motion Accessibility ===== */
+@media (prefers-reduced-motion: reduce) {
+  .lh-beam-idle,
+  .lh-lantern-pulse,
+  .bbq-ember-idle,
+  .bbq-steam-idle,
+  .th-ladder-sway,
+  .th-koala-breathe,
+  .th-zzz-float,
+  .hl-discovered-star-sparkle,
+  .hl-selected-aura,
+  .hl-bulb--warm,
+  .hl-bulb--chase,
+  .hl-bulb--lolly {
+    animation: none !important;
+  }
+
+  .th-speech-bubble {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}

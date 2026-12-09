@@ -24,6 +24,7 @@ export interface VillageStageProps {
   lightPattern: LightPattern;
   snowEnabled: boolean;
   fireworksActive: boolean;
+  fireworksPulse?: number;
   reducedMotion: boolean;
   selectedSpotId: VillageSpotId | null;
   discoveredIds: Set<VillageSpotId>;
@@ -48,6 +49,7 @@ export const VillageStage: React.FC<VillageStageProps> = ({
   lightPattern,
   snowEnabled,
   fireworksActive,
+  fireworksPulse = 0,
   reducedMotion,
   selectedSpotId,
   discoveredIds,
@@ -252,6 +254,7 @@ export const VillageStage: React.FC<VillageStageProps> = ({
         timeOfDay={timeOfDay}
         snowEnabled={snowEnabled}
         fireworksActive={fireworksActive}
+        fireworksPulse={fireworksPulse}
         reducedMotion={reducedMotion}
       />
     </div>

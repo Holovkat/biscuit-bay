@@ -1,0 +1,636 @@
+/* Biscuit Bay — Beachfront Landmarks Animations & Craft (TASK-3) */
+
+/* ==================== SHARED FAIRY LIGHTS & BADGES ==================== */
+
+@keyframes bf-bulb-warm {
+  0%,
+  100% {
+    opacity: 0.76;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+}
+
+@keyframes bf-bulb-chase {
+  0%,
+  100% {
+    opacity: 0.32;
+    transform: scale(0.84);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+  60% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes bf-bulb-lolly {
+  0%,
+  100% {
+    opacity: 0.68;
+    transform: scale(0.9);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes bf-aura-breathe {
+  0%,
+  100% {
+    opacity: 0.48;
+  }
+  50% {
+    opacity: 0.82;
+  }
+}
+
+@keyframes bf-star-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-25deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.14) rotate(6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.bf-bulb {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.bf-bulb--warm {
+  animation: bf-bulb-warm 2.8s ease-in-out infinite;
+}
+
+.bf-bulb--chase {
+  animation: bf-bulb-chase 1.35s ease-in-out infinite;
+}
+
+.bf-bulb--lolly {
+  animation: bf-bulb-lolly 2s ease-in-out infinite;
+}
+
+.bf-selected-aura {
+  animation: bf-aura-breathe 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.bf-discovered-badge {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bf-star-pop 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  pointer-events: none;
+}
+
+/* ==================== SURF CLUB (sc-) ==================== */
+
+@keyframes sc-flag-breeze {
+  0%,
+  100% {
+    transform: skewY(0deg) scaleX(1);
+  }
+  50% {
+    transform: skewY(-3.2deg) scaleX(0.95);
+  }
+}
+
+@keyframes sc-flag-flutter-a {
+  0% {
+    transform: skewY(0deg) scaleX(1);
+  }
+  14% {
+    transform: skewY(-11deg) scaleX(1.06);
+  }
+  28% {
+    transform: skewY(7deg) scaleX(0.92);
+  }
+  44% {
+    transform: skewY(-9deg) scaleX(1.05);
+  }
+  60% {
+    transform: skewY(5deg) scaleX(0.95);
+  }
+  78% {
+    transform: skewY(-4deg) scaleX(1.02);
+  }
+  100% {
+    transform: skewY(0deg) scaleX(1);
+  }
+}
+
+@keyframes sc-flag-flutter-b {
+  0% {
+    transform: skewY(0deg) scaleX(1);
+  }
+  14% {
+    transform: skewY(-11deg) scaleX(1.06);
+  }
+  28% {
+    transform: skewY(7deg) scaleX(0.92);
+  }
+  44% {
+    transform: skewY(-9deg) scaleX(1.05);
+  }
+  60% {
+    transform: skewY(5deg) scaleX(0.95);
+  }
+  78% {
+    transform: skewY(-4deg) scaleX(1.02);
+  }
+  100% {
+    transform: skewY(0deg) scaleX(1);
+  }
+}
+
+@keyframes sc-bell-ring-a {
+  0% {
+    transform: rotate(0deg);
+  }
+  10% {
+    transform: rotate(28deg);
+  }
+  24% {
+    transform: rotate(-26deg);
+  }
+  38% {
+    transform: rotate(22deg);
+  }
+  52% {
+    transform: rotate(-17deg);
+  }
+  66% {
+    transform: rotate(12deg);
+  }
+  80% {
+    transform: rotate(-7deg);
+  }
+  92% {
+    transform: rotate(3deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes sc-bell-ring-b {
+  0% {
+    transform: rotate(0deg);
+  }
+  10% {
+    transform: rotate(28deg);
+  }
+  24% {
+    transform: rotate(-26deg);
+  }
+  38% {
+    transform: rotate(22deg);
+  }
+  52% {
+    transform: rotate(-17deg);
+  }
+  66% {
+    transform: rotate(12deg);
+  }
+  80% {
+    transform: rotate(-7deg);
+  }
+  92% {
+    transform: rotate(3deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes sc-chime-wave {
+  0% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  18% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.45);
+  }
+}
+
+@keyframes sc-sparkle-burst {
+  0% {
+    opacity: 0;
+    transform: translate(0px, 0px) scale(0.3) rotate(0deg);
+  }
+  22% {
+    opacity: 1;
+    transform: translate(var(--sx, 12px), var(--sy, -14px)) scale(1.18) rotate(35deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--sx, 12px) * 1.9), calc(var(--sy, -14px) * 1.9)) scale(0.2)
+      rotate(95deg);
+  }
+}
+
+.sc-flag-ambient {
+  animation: sc-flag-breeze 3.4s ease-in-out infinite;
+}
+
+.sc-flag-pulse-a {
+  animation: sc-flag-flutter-a 2.1s cubic-bezier(0.25, 0.9, 0.35, 1) forwards;
+}
+
+.sc-flag-pulse-b {
+  animation: sc-flag-flutter-b 2.1s cubic-bezier(0.25, 0.9, 0.35, 1) forwards;
+}
+
+.sc-bell-pulse-a {
+  animation: sc-bell-ring-a 2.1s ease-out forwards;
+}
+
+.sc-bell-pulse-b {
+  animation: sc-bell-ring-b 2.1s ease-out forwards;
+}
+
+.sc-chime-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sc-chime-wave 1.15s ease-out forwards;
+  pointer-events: none;
+}
+
+.sc-chime-ring--d1 {
+  animation-delay: 0.05s;
+}
+
+.sc-chime-ring--d2 {
+  animation-delay: 0.35s;
+}
+
+.sc-chime-ring--d3 {
+  animation-delay: 0.68s;
+}
+
+.sc-sparkle {
+  animation: sc-sparkle-burst 1.65s ease-out forwards;
+  pointer-events: none;
+}
+
+/* ==================== PAVLOVA BAKERY (pb-) ==================== */
+
+@keyframes pb-steam-gentle {
+  0% {
+    opacity: 0;
+    transform: translate(0px, 4px) scale(0.75);
+  }
+  30% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(8px, -30px) scale(1.22);
+  }
+}
+
+@keyframes pb-steam-billow {
+  0% {
+    opacity: 0;
+    transform: translate(0px, 8px) scale(0.55);
+  }
+  22% {
+    opacity: 0.92;
+  }
+  70% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx, 16px), var(--dy, -68px)) scale(1.62);
+  }
+}
+
+@keyframes pb-pav-pop-a {
+  0% {
+    transform: translateY(0px) scale(1);
+  }
+  18% {
+    transform: translateY(-12px) scale(1.12);
+  }
+  34% {
+    transform: translateY(-2px) scale(0.96);
+  }
+  52% {
+    transform: translateY(-8px) scale(1.06);
+  }
+  74% {
+    transform: translateY(-1px) scale(0.99);
+  }
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+}
+
+@keyframes pb-pav-pop-b {
+  0% {
+    transform: translateY(0px) scale(1);
+  }
+  18% {
+    transform: translateY(-12px) scale(1.12);
+  }
+  34% {
+    transform: translateY(-2px) scale(0.96);
+  }
+  52% {
+    transform: translateY(-8px) scale(1.06);
+  }
+  74% {
+    transform: translateY(-1px) scale(0.99);
+  }
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+}
+
+@keyframes pb-sugar-float {
+  0% {
+    opacity: 0;
+    transform: translate(0px, 6px) scale(0.4) rotate(0deg);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(var(--px, 0px), -16px) scale(1.15) rotate(24deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--px, 0px) * 1.7), -54px) scale(0.45) rotate(75deg);
+  }
+}
+
+.pb-steam-ambient {
+  animation: pb-steam-gentle 4.4s ease-out infinite;
+  pointer-events: none;
+}
+
+.pb-steam-billow {
+  animation: pb-steam-billow 2.05s ease-out forwards;
+  pointer-events: none;
+}
+
+.pb-pav-pulse-a {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: pb-pav-pop-a 2.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.pb-pav-pulse-b {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: pb-pav-pop-b 2.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.pb-sugar-sparkle {
+  animation: pb-sugar-float 1.85s ease-out forwards;
+  pointer-events: none;
+}
+
+/* ==================== TINNIE PIER (tp-) ==================== */
+
+@keyframes tp-tinnie-idle {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-1.1deg);
+  }
+  50% {
+    transform: translateY(-3.5px) rotate(1.3deg);
+  }
+}
+
+@keyframes tp-buoy-idle {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(3deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(-4deg);
+  }
+}
+
+@keyframes tp-tinnie-rock-a {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  15% {
+    transform: translateY(-9px) rotate(-6.5deg);
+  }
+  33% {
+    transform: translateY(3px) rotate(6deg);
+  }
+  52% {
+    transform: translateY(-7px) rotate(-4.5deg);
+  }
+  70% {
+    transform: translateY(2px) rotate(3.2deg);
+  }
+  86% {
+    transform: translateY(-2.5px) rotate(-1.5deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+@keyframes tp-tinnie-rock-b {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  15% {
+    transform: translateY(-9px) rotate(-6.5deg);
+  }
+  33% {
+    transform: translateY(3px) rotate(6deg);
+  }
+  52% {
+    transform: translateY(-7px) rotate(-4.5deg);
+  }
+  70% {
+    transform: translateY(2px) rotate(3.2deg);
+  }
+  86% {
+    transform: translateY(-2.5px) rotate(-1.5deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+@keyframes tp-buoy-bob-a {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  18% {
+    transform: translateY(-10px) rotate(-15deg);
+  }
+  38% {
+    transform: translateY(4px) rotate(13deg);
+  }
+  58% {
+    transform: translateY(-6px) rotate(-9deg);
+  }
+  78% {
+    transform: translateY(2px) rotate(5deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+@keyframes tp-buoy-bob-b {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  18% {
+    transform: translateY(-10px) rotate(-15deg);
+  }
+  38% {
+    transform: translateY(4px) rotate(13deg);
+  }
+  58% {
+    transform: translateY(-6px) rotate(-9deg);
+  }
+  78% {
+    transform: translateY(2px) rotate(5deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+@keyframes tp-ripple-ring {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+@keyframes tp-spray-arc {
+  0% {
+    opacity: 0;
+    transform: translate(0px, 0px) scale(0.35);
+  }
+  28% {
+    opacity: 1;
+    transform: translate(var(--tx, -24px), var(--ty, -26px)) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--tx, -24px) * 1.85), calc(var(--ty, -26px) * 0.45 + 14px))
+      scale(0.3);
+  }
+}
+
+@keyframes tp-water-glint {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scaleX(0.92);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scaleX(1.08);
+  }
+}
+
+.tp-tinnie-ambient {
+  animation: tp-tinnie-idle 4.1s ease-in-out infinite;
+}
+
+.tp-tinnie-pulse-a {
+  animation: tp-tinnie-rock-a 2.15s ease-in-out forwards;
+}
+
+.tp-tinnie-pulse-b {
+  animation: tp-tinnie-rock-b 2.15s ease-in-out forwards;
+}
+
+.tp-buoy-ambient {
+  animation: tp-buoy-idle 3.3s ease-in-out infinite;
+}
+
+.tp-buoy-pulse-a {
+  animation: tp-buoy-bob-a 2.1s ease-in-out forwards;
+}
+
+.tp-buoy-pulse-b {
+  animation: tp-buoy-bob-b 2.1s ease-in-out forwards;
+}
+
+.tp-ripple-expand {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tp-ripple-ring 1.5s ease-out forwards;
+  pointer-events: none;
+}
+
+.tp-spray-drop {
+  animation: tp-spray-arc 1.45s cubic-bezier(0.22, 0.9, 0.38, 1) forwards;
+  pointer-events: none;
+}
+
+.tp-water-shimmer {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tp-water-glint 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ==================== REDUCED MOTION ==================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .bf-bulb,
+  .bf-selected-aura,
+  .bf-discovered-badge,
+  .sc-flag-ambient,
+  .sc-flag-pulse-a,
+  .sc-flag-pulse-b,
+  .sc-bell-pulse-a,
+  .sc-bell-pulse-b,
+  .sc-chime-ring,
+  .sc-sparkle,
+  .pb-steam-ambient,
+  .pb-steam-billow,
+  .pb-pav-pulse-a,
+  .pb-pav-pulse-b,
+  .pb-sugar-sparkle,
+  .tp-tinnie-ambient,
+  .tp-tinnie-pulse-a,
+  .tp-tinnie-pulse-b,
+  .tp-buoy-ambient,
+  .tp-buoy-pulse-a,
+  .tp-buoy-pulse-b,
+  .tp-ripple-expand,
+  .tp-spray-drop,
+  .tp-water-shimmer {
+    animation: none !important;
+  }
+}

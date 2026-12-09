@@ -1,0 +1,321 @@
+/* Biscuit Bay — Coastal Atmosphere & Lighting Animations (TASK-2) */
+
+/* Smooth cross-fade between Arvo, Twilight, and Night layers */
+.atmo-fade {
+  transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Gentle drifting meringue & sunset clouds */
+@keyframes atmo-cloud-drift-slow {
+  0%,
+  100% {
+    transform: translateX(0px) translateY(0px);
+  }
+  50% {
+    transform: translateX(18px) translateY(-3px);
+  }
+}
+
+@keyframes atmo-cloud-drift-reverse {
+  0%,
+  100% {
+    transform: translateX(0px) translateY(0px);
+  }
+  50% {
+    transform: translateX(-14px) translateY(2.5px);
+  }
+}
+
+.atmo-cloud-slow {
+  animation: atmo-cloud-drift-slow 26s ease-in-out infinite;
+}
+
+.atmo-cloud-med {
+  animation: atmo-cloud-drift-reverse 21s ease-in-out infinite;
+}
+
+.atmo-cloud-gentle {
+  animation: atmo-cloud-drift-slow 34s ease-in-out infinite;
+  animation-delay: -9s;
+}
+
+/* Radiant sun & moon gentle atmospheric pulse */
+@keyframes atmo-sun-breathe {
+  0%,
+  100% {
+    opacity: 0.88;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes atmo-sun-rays-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.atmo-sun-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: atmo-sun-breathe 6.5s ease-in-out infinite;
+}
+
+.atmo-sun-rays {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: atmo-sun-rays-spin 90s linear infinite;
+}
+
+/* Starfield & Southern Cross twinkle */
+@keyframes atmo-star-twinkle {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(0.86);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+}
+
+@keyframes atmo-crux-pulse {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+.atmo-star-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: atmo-star-twinkle var(--star-dur, 3.4s) ease-in-out infinite;
+  animation-delay: var(--star-delay, 0s);
+}
+
+.atmo-crux-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: atmo-crux-pulse var(--star-dur, 3.8s) ease-in-out infinite;
+  animation-delay: var(--star-delay, 0s);
+}
+
+/* Ocean sun-path & bay caustic water shimmer */
+@keyframes atmo-water-shimmer {
+  0%,
+  100% {
+    opacity: 0.48;
+    transform: translateX(-4px);
+  }
+  50% {
+    opacity: 0.92;
+    transform: translateX(5px);
+  }
+}
+
+@keyframes atmo-caustic-glide {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateX(0px) scaleX(0.96);
+  }
+  50% {
+    opacity: 0.76;
+    transform: translateX(9px) scaleX(1.04);
+  }
+}
+
+.atmo-water-shimmer {
+  animation: atmo-water-shimmer var(--shimmer-dur, 4.2s) ease-in-out infinite;
+  animation-delay: var(--shimmer-delay, 0s);
+}
+
+.atmo-caustic-glide {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: atmo-caustic-glide var(--caustic-dur, 5.4s) ease-in-out infinite;
+  animation-delay: var(--caustic-delay, 0s);
+}
+
+/* Pavlova meringue surf wave & shoreline foam motion */
+@keyframes atmo-wave-swell {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4.5px) rotate(-0.65deg);
+  }
+}
+
+@keyframes atmo-crest-bob {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(-3px) translateX(2.5px);
+  }
+}
+
+@keyframes atmo-foam-surge {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-4.5px) translateX(4px);
+  }
+}
+
+@keyframes atmo-jetty-ripple {
+  0%,
+  100% {
+    opacity: 0.32;
+    transform: scaleX(0.94);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scaleX(1.08);
+  }
+}
+
+.atmo-wave-swell {
+  transform-box: fill-box;
+  transform-origin: 25% 85%;
+  animation: atmo-wave-swell 4.6s ease-in-out infinite;
+}
+
+.atmo-crest-bob {
+  animation: atmo-crest-bob 3.6s ease-in-out infinite;
+  animation-delay: -0.9s;
+}
+
+.atmo-foam-surge-1 {
+  animation: atmo-foam-surge 4.8s ease-in-out infinite;
+}
+
+.atmo-foam-surge-2 {
+  animation: atmo-foam-surge 5.4s ease-in-out infinite;
+  animation-delay: -1.8s;
+}
+
+.atmo-foam-surge-3 {
+  animation: atmo-foam-surge 4.2s ease-in-out infinite;
+  animation-delay: -3.1s;
+}
+
+.atmo-jetty-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: atmo-jetty-ripple var(--ripple-dur, 4.4s) ease-in-out infinite;
+  animation-delay: var(--ripple-delay, 0s);
+}
+
+/* Draped Fairy Lights — Warm, Chase, and Lolly patterns */
+@keyframes fl-warm-breathe {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes fl-chase-wave {
+  0%,
+  100% {
+    opacity: 0.34;
+    transform: scale(0.84);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.24);
+  }
+  42% {
+    opacity: 0.85;
+    transform: scale(1.04);
+  }
+  65% {
+    opacity: 0.38;
+    transform: scale(0.88);
+  }
+}
+
+@keyframes fl-lolly-twinkle {
+  0%,
+  100% {
+    opacity: 0.68;
+    transform: scale(0.92);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+  70% {
+    opacity: 0.82;
+    transform: scale(1.02);
+  }
+}
+
+.fl-bulb-warm {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fl-warm-breathe 3.4s ease-in-out infinite;
+  animation-delay: var(--fl-delay, 0s);
+}
+
+.fl-bulb-chase {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fl-chase-wave 1.85s ease-in-out infinite;
+  animation-delay: var(--fl-delay, 0s);
+}
+
+.fl-bulb-lolly {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fl-lolly-twinkle 2.2s ease-in-out infinite;
+  animation-delay: var(--fl-delay, 0s);
+}
+
+/* Respect prefers-reduced-motion cleanly */
+@media (prefers-reduced-motion: reduce) {
+  .atmo-cloud-slow,
+  .atmo-cloud-med,
+  .atmo-cloud-gentle,
+  .atmo-sun-halo,
+  .atmo-sun-rays,
+  .atmo-star-twinkle,
+  .atmo-crux-star,
+  .atmo-water-shimmer,
+  .atmo-caustic-glide,
+  .atmo-wave-swell,
+  .atmo-crest-bob,
+  .atmo-foam-surge-1,
+  .atmo-foam-surge-2,
+  .atmo-foam-surge-3,
+  .atmo-jetty-ripple,
+  .fl-bulb-warm,
+  .fl-bulb-chase,
+  .fl-bulb-lolly {
+    animation: none !important;
+  }
+}

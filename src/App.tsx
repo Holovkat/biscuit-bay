@@ -53,6 +53,7 @@ export const App: React.FC = () => {
   const [actionPulses, setActionPulses] =
     useState<Record<VillageSpotId, number>>(createInitialPulses);
   const [fireworksActive, setFireworksActive] = useState<boolean>(false);
+  const [fireworksPulse, setFireworksPulse] = useState<number>(0);
   const [passportOpen, setPassportOpen] = useState<boolean>(false);
   const [workstreamsOpen, setWorkstreamsOpen] = useState<boolean>(false);
   const [reducedMotion, setReducedMotion] = useState<boolean>(() => {
@@ -86,6 +87,7 @@ export const App: React.FC = () => {
 
   const triggerFireworks = useCallback(() => {
     setFireworksActive(true);
+    setFireworksPulse((p) => p + 1);
     try {
       playFireworksFanfare();
     } catch {
@@ -276,6 +278,7 @@ export const App: React.FC = () => {
         lightPattern={lightPattern}
         snowEnabled={snowEnabled}
         fireworksActive={fireworksActive}
+        fireworksPulse={fireworksPulse}
         reducedMotion={reducedMotion}
         selectedSpotId={selectedSpotId}
         discoveredIds={discoveredIds}

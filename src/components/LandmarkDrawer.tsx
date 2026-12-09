@@ -1,9 +1,18 @@
 import React from 'react';
-import { ChevronLeft, ChevronRight, Sparkles, X } from 'lucide-react';
+import {
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Sparkles,
+  Sun,
+  X,
+} from 'lucide-react';
 import type { LandmarkDrawerProps } from '../types/village';
+import './hud.css';
 
 /**
- * Layer 7b — Story, recipe & interaction drawer for selected landmark or critter.
+ * Layer 7b — Story, recipe, Aussie Christmas note & interactive trigger drawer.
+ * Right floating card on desktop (max-width 380px); clean scrollable bottom sheet on mobile.
  * Owned by Characters, Audio & UI Builder (TASK-5).
  */
 export const LandmarkDrawer: React.FC<LandmarkDrawerProps> = ({
@@ -19,116 +28,127 @@ export const LandmarkDrawer: React.FC<LandmarkDrawerProps> = ({
 }) => {
   if (!spot) return null;
 
+  const isLandmark = spot.kind === 'landmark';
+  const showFeedback = actionPulse > 0;
+
   return (
     <aside
+      className="landmark-drawer"
       role="dialog"
       aria-label={spot.name}
-      style={{
-        position: 'fixed',
-        right: '16px',
-        bottom: '72px',
-        width: 'min(380px, calc(100vw - 32px))',
-        maxHeight: 'calc(100dvh - 150px)',
-        overflowY: 'auto',
-        background: 'var(--surface-drawer)',
-        color: 'var(--ink-primary)',
-        border: 'var(--border-icing)',
-        outline: '1px solid var(--border-biscuit-strong)',
-        borderRadius: 'var(--radius-sheet)',
-        boxShadow: 'var(--shadow-sheet)',
-        padding: '18px 20px',
-        zIndex: 'var(--z-drawer)',
-      }}
+      data-spot-id={spot.id}
     >
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'flex-start',
-          gap: '12px',
-        }}
-      >
-        <div>
-          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--surf-deep)' }}>
-            {spot.kind === 'landmark' ? 'LANDMARK' : 'AUSSIE CRITTER'} · {spotIndex + 1}/
-            {totalSpots} {isDiscovered ? '· STAMPED' : ''}
+      <div className="landmark-drawer-handle" aria-hidden="true" />
+
+      <div className="landmark-drawer-header">
+        <div className="landmark-drawer-toprow">
+          <div className="landmark-drawer-badges">
+            <span
+              className={`drawer-badge ${
+                isLandmark ? 'drawer-badge--landmark' : 'drawer-badge--critter'
+              }`}
+            >
+              {isLandmark ? 'Gingerbread Landmark' : 'Aussie Critter'}
+            </span>
+            {isDiscovered && (
+              <span className="drawer-badge drawer-badge--discovered">
+                <CheckCircle2 size={12} aria-hidden="true" />
+                <span>Discovered</span>
+              </span>
+            )}
           </div>
-          <h2
-            className="font-display"
-            style={{ margin: '4px 0 2px', fontSize: '1.25rem', lineHeight: 1.2 }}
+
+          <button
+            type="button"
+            className="drawer-close-btn"
+            aria-label="Close details"
+            onClick={onClose}
           >
-            {spot.name}
-          </h2>
-          <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--ink-secondary)' }}>
-            {spot.subtitle}
-          </p>
+            <X size={16} aria-hidden="true" />
+          </button>
         </div>
 
-        <button
-          type="button"
-          className="icing-pill"
-          aria-label="Close drawer"
-          onClick={onClose}
-          style={{ padding: '6px' }}
-        >
-          <X size={16} aria-hidden="true" />
-        </button>
+        <h2 className="landmark-drawer-title">{spot.name}</h2>
+        <p className="landmark-drawer-subtitle">{spot.subtitle}</p>
       </div>
 
-      <p style={{ margin: '12px 0', fontSize: '0.9rem', lineHeight: 1.5 }}>{spot.story}</p>
+      <div className="landmark-drawer-body">
+        <p className="landmark-drawer-story">{spot.story}</p>
 
-      <button
-        type="button"
-        className="icing-pill is-active"
-        onClick={() => onTriggerAction(spot.id)}
-        style={{ width: '100%', justifyContent: 'center', padding: '10px 14px', fontWeight: 700 }}
-      >
-        <Sparkles size={15} aria-hidden="true" />
-        <span>{spot.actionLabel}</span>
-      </button>
-
-      {actionPulse > 0 && (
-        <p
-          role="status"
-          style={{
-            margin: '10px 0 0',
-            padding: '8px 10px',
-            borderRadius: 'var(--radius-chip)',
-            background: 'var(--surface-chip)',
-            fontSize: '0.82rem',
-            fontWeight: 600,
-          }}
-        >
-          {spot.actionFeedback}
-        </p>
-      )}
-
-      <div
-        style={{
-          marginTop: '14px',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          gap: '8px',
-        }}
-      >
+        {/* Primary Interactive Trigger */}
         <button
           type="button"
-          className="icing-pill"
+          className="drawer-action-btn"
+          onClick={() => onTriggerAction(spot.id)}
+        >
+          <Sparkles size={16} aria-hidden="true" />
+          <span>{spot.actionLabel}</span>
+        </button>
+
+        {/* Celebratory Inline Action Feedback */}
+        {showFeedback && (
+          <div
+            key={`${spot.id}-pulse-${actionPulse}`}
+            className="drawer-feedback-banner anim-confetti-pop"
+            role="status"
+            aria-live="polite"
+          >
+            <Sparkles
+              size={15}
+              color="#D63333"
+              style={{ flexShrink: 0, marginTop: '2px' }}
+              aria-hidden="true"
+            />
+            <span>{spot.actionFeedback}</span>
+          </div>
+        )}
+
+        {/* Baked Ingredients Chips */}
+        <div>
+          <h3 className="drawer-section-label">Baked Ingredients</h3>
+          <ul className="drawer-ingredients-list">
+            {spot.ingredients.map((item) => (
+              <li key={item} className="drawer-ingredient-chip">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Aussie Christmas Note & Workstreams Credit */}
+        <div className="drawer-fact-box">
+          <h3
+            className="drawer-section-label"
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}
+          >
+            <Sun size={12} color="#B86B35" aria-hidden="true" />
+            <span>Aussie Christmas Note</span>
+          </h3>
+          <p className="drawer-fact-text">{spot.aussieFact}</p>
+          <p className="drawer-credit">Crafted by: {spot.builtBy}</p>
+        </div>
+      </div>
+
+      <div className="landmark-drawer-footer">
+        <button
+          type="button"
+          className="drawer-nav-btn"
           onClick={onNavigatePrev}
-          style={{ padding: '6px 12px', fontSize: '0.8rem', fontWeight: 600 }}
+          aria-label="Previous Biscuit Bay spot"
         >
           <ChevronLeft size={15} aria-hidden="true" />
           <span>Previous</span>
         </button>
-        <span style={{ fontSize: '0.75rem', color: 'var(--ink-secondary)' }}>
-          {spot.builtBy}
+
+        <span className="drawer-tour-counter" aria-label={`Spot ${spotIndex + 1} of ${totalSpots}`}>
+          {spotIndex + 1} / {totalSpots}
         </span>
+
         <button
           type="button"
-          className="icing-pill"
+          className="drawer-nav-btn"
           onClick={onNavigateNext}
-          style={{ padding: '6px 12px', fontSize: '0.8rem', fontWeight: 600 }}
+          aria-label="Next Biscuit Bay spot"
         >
           <span>Next</span>
           <ChevronRight size={15} aria-hidden="true" />

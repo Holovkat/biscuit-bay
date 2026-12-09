@@ -69,6 +69,7 @@ export interface IcingSnowCanvasProps {
   timeOfDay: TimeOfDay;
   snowEnabled: boolean;
   fireworksActive: boolean;
+  fireworksPulse?: number;
   reducedMotion: boolean;
 }
 

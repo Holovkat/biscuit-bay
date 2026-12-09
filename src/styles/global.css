@@ -19,6 +19,11 @@ body,
   -moz-osx-font-smoothing: grayscale;
 }
 
+::selection {
+  background: #ffd166;
+  color: #3b1f0e;
+}
+
 button {
   font-family: inherit;
   color: inherit;

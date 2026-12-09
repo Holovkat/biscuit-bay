@@ -1,0 +1,414 @@
+/* Biscuit Bay — Layer 5 Aussie Christmas Critters Animations & States */
+
+.critter-spot {
+  cursor: pointer;
+}
+
+.critter-spot:focus-visible {
+  outline: 3px solid var(--icing-cream);
+  outline-offset: 5px;
+  filter: url(#landmark-hover-glow);
+}
+
+/* Subtle organic idle motion for each critter */
+.critter-santa-idle {
+  transform-box: fill-box;
+  transform-origin: 50% 85%;
+  animation: santa-wave-ride 3.4s ease-in-out infinite;
+}
+
+.critter-roo-mum-idle {
+  transform-box: fill-box;
+  transform-origin: 52% 92%;
+  animation: roo-gentle-bob 3.8s ease-in-out infinite;
+}
+
+.critter-roo-joey-idle {
+  transform-box: fill-box;
+  transform-origin: 50% 92%;
+  animation: roo-gentle-bob 3.2s ease-in-out 0.35s infinite;
+}
+
+.critter-kooka-idle {
+  transform-box: fill-box;
+  transform-origin: 48% 82%;
+  animation: kooka-perch-sway 4.4s ease-in-out infinite;
+}
+
+.critter-wombat-idle {
+  transform-box: fill-box;
+  transform-origin: 50% 88%;
+  animation: wombat-cozy-bob 4.1s ease-in-out infinite;
+}
+
+/* ==================== ACTION PULSE BURSTS ==================== */
+
+.santa-carve-burst {
+  transform-box: fill-box;
+  transform-origin: 52% 84%;
+  animation: santa-carve 1.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.santa-splash-burst {
+  transform-box: fill-box;
+  transform-origin: 45% 75%;
+  animation: splash-fan 1.3s ease-out both;
+}
+
+.critter-bubble-pop {
+  transform-box: fill-box;
+  transform-origin: 35% 100%;
+  animation: bubble-pop-fade 2.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.roo-mum-hop-burst {
+  transform-box: fill-box;
+  transform-origin: 50% 94%;
+  animation: roo-double-hop 1.45s cubic-bezier(0.32, 0.85, 0.38, 1) both;
+}
+
+.roo-joey-hop-burst {
+  transform-box: fill-box;
+  transform-origin: 50% 94%;
+  animation: roo-double-hop 1.38s cubic-bezier(0.32, 0.85, 0.38, 1) 0.12s both;
+}
+
+.roo-shadow-hop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: shadow-double-hop 1.45s ease-in-out both;
+}
+
+.roo-crumbs-burst {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: crumb-scatter 1.35s ease-out both;
+}
+
+.kooka-laugh-head {
+  transform-box: fill-box;
+  transform-origin: 65% 72%;
+  animation: kooka-head-chuckle 1.5s ease-in-out both;
+}
+
+.kooka-beak-jaw {
+  transform-box: fill-box;
+  transform-origin: 90% 25%;
+  animation: kooka-jaw-chatter 1.5s ease-in-out both;
+}
+
+.kooka-notes-burst {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: notes-float-up 2.1s ease-out both;
+}
+
+.wombat-wiggle-burst {
+  transform-box: fill-box;
+  transform-origin: 50% 88%;
+  animation: wombat-joy-wiggle 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.wombat-star-lift {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: star-proud-lift 1.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.wombat-crumbs-burst {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: crumb-scatter 1.45s ease-out both;
+}
+
+.discovered-badge-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: badge-twinkle 3.2s ease-in-out infinite;
+}
+
+/* ==================== KEYFRAMES ==================== */
+
+@keyframes santa-wave-ride {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(2deg);
+  }
+}
+
+@keyframes santa-carve {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  20% {
+    transform: translate(-6px, -14px) rotate(-10deg) scale(1.04);
+  }
+  48% {
+    transform: translate(9px, -8px) rotate(11deg) scale(1.05);
+  }
+  72% {
+    transform: translate(-3px, -4px) rotate(-4deg) scale(1.02);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes splash-fan {
+  0% {
+    opacity: 0;
+    transform: scale(0.55) translate(6px, 8px);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.08) translate(-4px, -6px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.26) translate(-12px, -16px);
+  }
+}
+
+@keyframes bubble-pop-fade {
+  0% {
+    opacity: 0;
+    transform: scale(0.45) translateY(10px);
+  }
+  14% {
+    opacity: 1;
+    transform: scale(1.06) translateY(-2px);
+  }
+  24% {
+    opacity: 1;
+    transform: scale(1) translateY(0px);
+  }
+  84% {
+    opacity: 1;
+    transform: scale(1) translateY(-2px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.92) translateY(-8px);
+  }
+}
+
+@keyframes roo-gentle-bob {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(-1.2deg);
+  }
+}
+
+@keyframes roo-double-hop {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scaleY(1);
+  }
+  10% {
+    transform: translate(0, 3px) rotate(2deg) scaleY(0.94);
+  }
+  28% {
+    transform: translate(8px, -24px) rotate(-9deg) scaleY(1.04);
+  }
+  48% {
+    transform: translate(12px, 2px) rotate(3deg) scaleY(0.93);
+  }
+  68% {
+    transform: translate(6px, -20px) rotate(-7deg) scaleY(1.03);
+  }
+  88% {
+    transform: translate(1px, 2px) rotate(1deg) scaleY(0.97);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg) scaleY(1);
+  }
+}
+
+@keyframes shadow-double-hop {
+  0%,
+  48%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.42;
+  }
+  28%,
+  68% {
+    transform: scaleX(0.66);
+    opacity: 0.2;
+  }
+}
+
+@keyframes crumb-scatter {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) translateY(6px);
+  }
+  22% {
+    opacity: 1;
+    transform: scale(1.05) translateY(-4px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.24) translateY(-16px);
+  }
+}
+
+@keyframes kooka-perch-sway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  38% {
+    transform: rotate(-2deg);
+  }
+  68% {
+    transform: rotate(1.8deg);
+  }
+}
+
+@keyframes kooka-head-chuckle {
+  0% {
+    transform: rotate(0deg);
+  }
+  16% {
+    transform: rotate(17deg) translateY(-2px);
+  }
+  30% {
+    transform: rotate(10deg);
+  }
+  44% {
+    transform: rotate(19deg) translateY(-3px);
+  }
+  58% {
+    transform: rotate(11deg);
+  }
+  74% {
+    transform: rotate(16deg) translateY(-2px);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes kooka-jaw-chatter {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  16%,
+  44%,
+  72% {
+    transform: rotate(-22deg);
+  }
+  30%,
+  58%,
+  86% {
+    transform: rotate(-4deg);
+  }
+}
+
+@keyframes notes-float-up {
+  0% {
+    opacity: 0;
+    transform: translate(6px, 8px) scale(0.65);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-2px, -4px) scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-18px, -26px) scale(1.1);
+  }
+}
+
+@keyframes wombat-cozy-bob {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-2.5px) rotate(1.2deg);
+  }
+}
+
+@keyframes wombat-joy-wiggle {
+  0% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  18% {
+    transform: translateY(-9px) rotate(-6deg) scale(1.04);
+  }
+  38% {
+    transform: translateY(-4px) rotate(6deg) scale(1.04);
+  }
+  58% {
+    transform: translateY(-8px) rotate(-5deg) scale(1.03);
+  }
+  78% {
+    transform: translateY(-2px) rotate(3deg) scale(1.01);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes star-proud-lift {
+  0% {
+    transform: translateY(0px) scale(1) rotate(0deg);
+  }
+  35% {
+    transform: translateY(-13px) scale(1.22) rotate(-10deg);
+  }
+  65% {
+    transform: translateY(-10px) scale(1.18) rotate(8deg);
+  }
+  100% {
+    transform: translateY(0px) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes badge-twinkle {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .critter-santa-idle,
+  .critter-roo-mum-idle,
+  .critter-roo-joey-idle,
+  .critter-kooka-idle,
+  .critter-wombat-idle,
+  .santa-carve-burst,
+  .santa-splash-burst,
+  .roo-mum-hop-burst,
+  .roo-joey-hop-burst,
+  .roo-shadow-hop,
+  .roo-crumbs-burst,
+  .kooka-laugh-head,
+  .kooka-beak-jaw,
+  .kooka-notes-burst,
+  .wombat-wiggle-burst,
+  .wombat-star-lift,
+  .wombat-crumbs-burst,
+  .discovered-badge-sparkle {
+    animation: none !important;
+  }
+
+  .critter-bubble-pop {
+    animation: none !important;
+    opacity: 1;
+  }
+}
