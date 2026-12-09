@@ -1,0 +1,77 @@
+/* Biscuit Bay — Shared Design Tokens (Aligned with DESIGN.md) */
+:root {
+  /* Core Gingerbread & Icing Palette */
+  --biscuit-base: #b86b35;
+  --biscuit-dark: #8e4a1f;
+  --biscuit-light: #d48c4f;
+  --biscuit-crust: #5a2d12;
+
+  --ink-primary: #3b1f0e;
+  --ink-secondary: #6b3e21;
+  --ink-inverse: #fff8ee;
+
+  --icing-cream: #fff8ee;
+  --icing-warm: #f7e8d0;
+  --meringue-white: #ffffff;
+  --meringue-blush: #fff5e6;
+
+  /* Australian Coastal Christmas Accents */
+  --surf-turquoise: #1ba8b8;
+  --surf-deep: #0e6e84;
+  --sand-gold: #e5a95e;
+  --sand-caramel: #c9843b;
+  --holly-red: #d63333;
+  --holly-red-dark: #a92020;
+  --patrol-gold: #f5c43b;
+  --fairy-amber: #ffd166;
+  --gum-leaf: #4a7c59;
+  --gum-deep: #2f5940;
+  --twilight-coral: #f27d63;
+  --night-indigo: #131a3a;
+  --night-deep: #0b1026;
+
+  /* Floating Royal-Icing Surfaces (WCAG AA >= 10:1 with --ink-primary) */
+  --surface-pill: rgba(255, 248, 238, 0.92);
+  --surface-pill-hover: rgba(255, 251, 245, 0.98);
+  --surface-pill-active: #8e4a1f;
+  --surface-drawer: rgba(255, 248, 238, 0.96);
+  --surface-modal: #fff8ee;
+  --surface-chip: #f7e8d0;
+  --surface-scrim: rgba(19, 26, 58, 0.58);
+
+  /* Borders & Piping */
+  --border-icing: 2px solid rgba(255, 255, 255, 0.92);
+  --border-biscuit: rgba(142, 74, 31, 0.28);
+  --border-biscuit-strong: rgba(142, 74, 31, 0.55);
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Radii */
+  --radius-pill: 9999px;
+  --radius-chip: 12px;
+  --radius-card: 20px;
+  --radius-sheet: 24px;
+
+  /* Elevations & Focus */
+  --shadow-pill: 0 6px 18px rgba(59, 31, 14, 0.22), 0 1px 0 rgba(255, 255, 255, 0.85) inset;
+  --shadow-pill-hover: 0 10px 24px rgba(59, 31, 14, 0.28), 0 1px 0 rgba(255, 255, 255, 0.95) inset;
+  --shadow-sheet: 0 22px 54px rgba(19, 26, 58, 0.36), 0 0 0 2px rgba(255, 248, 238, 0.92) inset;
+  --shadow-glow-gold: 0 0 22px rgba(255, 209, 102, 0.55);
+  --focus-ring: 0 0 0 3px #fff8ee, 0 0 0 6px #0e6e84;
+
+  /* Motion */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-med: 280ms;
+  --dur-slow: 600ms;
+
+  /* Z-index Layers */
+  --z-stage: 1;
+  --z-canvas: 10;
+  --z-hud: 20;
+  --z-drawer: 30;
+  --z-modal: 40;
+  --z-toast: 50;
+}

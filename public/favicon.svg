@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Biscuit Bay gingerbread star">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1BA8B8" />
+      <stop offset="100%" stop-color="#0E6E84" />
+    </linearGradient>
+    <linearGradient id="biscuit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D48C4F" />
+      <stop offset="100%" stop-color="#9C5324" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)" />
+  <path
+    d="M32 8l6.8 14.2L54 24.4l-11 10.6 2.7 15.2L32 42.9 18.3 50.2 21 35 10 24.4l15.2-2.2z"
+    fill="url(#biscuit)"
+    stroke="#FFF8EE"
+    stroke-width="3.2"
+    stroke-linejoin="round"
+  />
+  <circle cx="32" cy="31" r="4.5" fill="#D63333" stroke="#FFF8EE" stroke-width="1.8" />
+</svg>

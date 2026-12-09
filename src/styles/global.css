@@ -1,0 +1,372 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  color: var(--ink-primary);
+  background-color: var(--night-indigo);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+}
+
+button:focus-visible,
+[role='button']:focus-visible,
+a:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Full-Viewport Village App Shell */
+.village-app {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Seamless Top-Sky to Bottom-Bay Vertical Bleed Backdrops per Time of Day */
+.village-stage-shell {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  transition: background var(--dur-slow) ease;
+}
+
+.village-stage-shell--arvo {
+  background: linear-gradient(
+    180deg,
+    #3fb6d9 0%,
+    #7bd4e8 28%,
+    #f9e5ba 52%,
+    #1ba8b8 74%,
+    #0e6e84 100%
+  );
+}
+
+.village-stage-shell--twilight {
+  background: linear-gradient(
+    180deg,
+    #25295d 0%,
+    #884f7f 22%,
+    #f27d63 45%,
+    #1ba8b8 72%,
+    #0e6e84 100%
+  );
+}
+
+.village-stage-shell--night {
+  background: linear-gradient(
+    180deg,
+    #0b1026 0%,
+    #131a3a 36%,
+    #1b2e52 56%,
+    #0c4f67 78%,
+    #072f42 100%
+  );
+}
+
+/* Pan container: full fit on desktop, smooth internal horizontal pan on mobile */
+.village-pan-viewport {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.village-svg-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.village-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  touch-action: manipulation;
+}
+
+/* Mobile responsive horizontal pan so every landmark stays lush and tappable */
+@media (max-width: 768px) {
+  .village-pan-viewport {
+    display: block;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    touch-action: pan-x;
+  }
+
+  .village-pan-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .village-svg-wrap {
+    width: max(1080px, calc(100dvh * 1.38));
+    height: 100dvh;
+    display: block;
+  }
+
+  .village-svg {
+    width: 100%;
+    height: 100%;
+    touch-action: pan-x;
+  }
+}
+
+/* Interactive SVG Landmarks & Critters */
+.village-spot {
+  cursor: pointer;
+  outline: none;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  transition:
+    filter var(--dur-med) var(--ease-spring),
+    transform var(--dur-med) var(--ease-spring);
+}
+
+.village-spot:hover {
+  filter: url(#landmark-hover-glow);
+  transform: translateY(-2px);
+}
+
+.village-spot.is-selected {
+  filter: url(#landmark-hover-glow);
+}
+
+.village-spot:focus-visible {
+  outline: 3px solid var(--icing-cream);
+  outline-offset: 4px;
+  box-shadow: none;
+  filter: url(#landmark-hover-glow);
+}
+
+/* Shared Royal-Icing Glass Pill Grammar */
+.icing-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-pill);
+  color: var(--ink-primary);
+  border: var(--border-icing);
+  outline: 1px solid var(--border-biscuit);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-pill);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    transform var(--dur-fast) var(--ease-spring),
+    background-color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease;
+}
+
+button.icing-pill {
+  cursor: pointer;
+}
+
+button.icing-pill:hover {
+  background: var(--surface-pill-hover);
+  box-shadow: var(--shadow-pill-hover);
+  transform: translateY(-1px);
+}
+
+button.icing-pill:active {
+  transform: translateY(0);
+}
+
+button.icing-pill.is-active {
+  background: var(--surface-pill-active);
+  color: var(--ink-inverse);
+  outline-color: var(--biscuit-crust);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Screen-reader only helper */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Shared Keyframe Utilities for Scene & UI Craft */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.72;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.18);
+  }
+}
+
+@keyframes steam-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.85);
+  }
+  30% {
+    opacity: 0.78;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) scale(1.25);
+  }
+}
+
+@keyframes wave-rock {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-1.6deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(1.8deg);
+  }
+}
+
+@keyframes confetti-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) translateY(8px);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.08) translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes flag-wave {
+  0%,
+  100% {
+    transform: skewY(0deg) scaleX(1);
+  }
+  50% {
+    transform: skewY(-4deg) scaleX(0.95);
+  }
+}
+
+@keyframes beacon-sweep {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: rotate(-8deg);
+  }
+  50% {
+    opacity: 0.92;
+    transform: rotate(9deg);
+  }
+}
+
+.anim-float {
+  animation: float 4.2s ease-in-out infinite;
+}
+
+.anim-shimmer {
+  animation: shimmer 3.2s ease-in-out infinite;
+}
+
+.anim-twinkle {
+  animation: twinkle 2.8s ease-in-out infinite;
+}
+
+.anim-pulse-glow {
+  animation: pulse-glow 2.6s ease-in-out infinite;
+}
+
+.anim-steam-rise {
+  animation: steam-rise 2.4s ease-out infinite;
+}
+
+.anim-wave-rock {
+  animation: wave-rock 3.8s ease-in-out infinite;
+}
+
+.anim-confetti-pop {
+  animation: confetti-pop 380ms var(--ease-spring) both;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .village-spot:hover {
+    transform: none;
+  }
+}
